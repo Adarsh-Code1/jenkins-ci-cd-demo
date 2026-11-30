@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -70,6 +69,18 @@ pipeline {
             steps {
                 sh '.venv/bin/python -m py_compile app.py'
                 echo 'Application build completed'
+            }
+        }
+
+        stage('Trivy Filesystem Scan') {
+            steps {
+                sh '''
+                    trivy fs \
+                        --scanners vuln,secret \
+                        --severity HIGH,CRITICAL \
+                        --exit-code 1 \
+                        .
+                '''
             }
         }
 
