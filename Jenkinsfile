@@ -34,7 +34,7 @@ pipeline {
                 withSonarQubeEnv('SonarQube-Local') {
                     sh '''
                         sonar-scanner \
-                          -Dsonar.projectKey=jenkins-ci-cd-demo \
+                          -Dsonar.projectKey=Jenkins-CI-CD-Demo \
                           -Dsonar.projectName="Jenkins CI CD Demo" \
                           -Dsonar.sources=. \
                           -Dsonar.sourceEncoding=UTF-8
