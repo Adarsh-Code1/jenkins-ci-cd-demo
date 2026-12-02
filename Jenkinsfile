@@ -2,11 +2,8 @@
 pipeline {
     agent any
 
-    tools {
-        sonarQubeScanner 'SonarScanner'
-    }
-
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Source code checkout completed'
@@ -32,13 +29,17 @@ pipeline {
                 echo 'Starting SonarQube code analysis'
 
                 withSonarQubeEnv('SonarQube-Local') {
-                    sh '''
-                        sonar-scanner \
-                          -Dsonar.projectKey=Jenkins-CI-CD-Demo \
-                          -Dsonar.projectName="Jenkins CI CD Demo" \
-                          -Dsonar.sources=. \
-                          -Dsonar.sourceEncoding=UTF-8
-                    '''
+                    script {
+                        def scannerHome = tool 'SonarScanner'
+
+                        sh """
+                            ${scannerHome}/bin/sonar-scanner \
+                            -Dsonar.projectKey=Jenkins-CI-CD-Demo \
+                            -Dsonar.projectName="Jenkins CI CD Demo" \
+                            -Dsonar.sources=. \
+                            -Dsonar.sourceEncoding=UTF-8
+                        """
+                    }
                 }
             }
         }
