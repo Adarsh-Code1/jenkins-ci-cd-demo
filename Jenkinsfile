@@ -1,5 +1,10 @@
+
 pipeline {
     agent any
+
+    tools {
+        sonarQubeScanner 'SonarScanner'
+    }
 
     stages {
         stage('Checkout') {
@@ -19,7 +24,22 @@ pipeline {
             steps {
                 echo 'Running Python unit tests'
                 sh 'python3 -m unittest -v'
+            }
+        }
 
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube code analysis'
+
+                withSonarQubeEnv('SonarQube-Local') {
+                    sh '''
+                        sonar-scanner \
+                          -Dsonar.projectKey=jenkins-ci-cd-demo \
+                          -Dsonar.projectName="Jenkins CI CD Demo" \
+                          -Dsonar.sources=. \
+                          -Dsonar.sourceEncoding=UTF-8
+                    '''
+                }
             }
         }
     }
